@@ -1,0 +1,34 @@
+package Utils;
+
+import org.apache.poi.ss.usermodel.*;
+
+import java.io.FileInputStream;
+
+public class ExcelUtils {
+
+    public static Object[][] readExcelData(String filePath, String sheetName) {
+        Object[][] data = new Object[0][0]; // default empty array, not null
+
+        try (FileInputStream fis = new FileInputStream(filePath);
+             Workbook workbook = WorkbookFactory.create(fis)) {
+
+            Sheet sheet = workbook.getSheet(sheetName);
+            int rowCount = sheet.getPhysicalNumberOfRows();
+            int colCount = sheet.getRow(0).getLastCellNum();
+
+            data = new Object[rowCount - 1][colCount]; // exclude header
+
+            for (int i = 1; i < rowCount; i++) {
+                Row row = sheet.getRow(i);
+                for (int j = 0; j < colCount; j++) {
+                    Cell cell = row.getCell(j);
+                    data[i - 1][j] = (cell == null) ? "" : cell.toString();
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        return data;
+    }
+}

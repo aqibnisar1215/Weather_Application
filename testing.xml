@@ -1,0 +1,48 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd" >
+<suite name="SampleTestSuite">
+    <listeners>
+        <listener class-name="Utils.ExtentReportListener"/>
+    </listeners>
+
+    <!--Home Module Test-->
+    <test name="Home Test">
+        <classes>
+            <class name="Tests.Home.HomePageLoadTest"/>
+<!--            <class name = "Tests.Home.FooterLinkTest"/>-->
+<!--            <class name= "Tests.Home.CookieTest"/>-->
+<!--            <class name="Tests.Home.FooterRedirectionTest"/>-->
+<!--            <class name="Tests.Home.WeatherLinkRedirectionTest"/>-->
+<!--            <class name="Tests.Home.WeatherLinkTest"/>-->
+        </classes>
+
+    </test>
+
+<!--    &lt;!&ndash;    SignIn Module Test&ndash;&gt;-->
+<!--    <test name="SignIn Test">-->
+<!--        <classes>-->
+<!--            <class name="Tests.SignIn.ValidSignInTest"/>-->
+<!--            <class name = "Tests.SignIn.InvalidSignInTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+    <!--Weather API-->
+<!--    <test name="Weather API Test">-->
+<!--        <classes>-->
+<!--            <class name="Tests.WeatherApi.ApiDocNavigationTest"/>-->
+<!--            <class name = "Tests.WeatherApi.ApiDocumentationTest"/>-->
+<!--            <class name= "Tests.WeatherApi.ApiSubscribeNavigationTest"/>-->
+<!--            <class name="Tests.WeatherApi.CurrentWeatherApiTest"/>-->
+<!--            <class name="Tests.WeatherApi.DocNavigationTest"/>-->
+<!--            <class name="Tests.WeatherApi.GetNavigationTest"/>-->
+<!--        </classes>-->
+<!--    </test>-->
+
+    <!--Weather Search-->
+    <test name="Weather City Search Test">
+        <classes>
+<!--            <class name="Tests.WeatherSearch.ValidCitySearch"/>-->
+<!--            <class name = "Tests.WeatherSearch.InvalidCitySearch"/>-->
+        </classes>
+    </test>
+
+</suite>
